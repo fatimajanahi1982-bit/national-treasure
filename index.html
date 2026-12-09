@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الكنز الوطني المفقود | البحرين</title>
+<style>
+:root{--red:#b51f35;--deep:#741326;--gold:#f6d47b;--ink:#39242a;--cream:#fff8eb}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#fff7e9,#f8e6df);color:var(--ink);min-height:100vh}
+main{max-width:760px;margin:auto;padding:18px}.panel{background:#fffdf8;border:2px solid #efd9b1;border-radius:24px;padding:22px;box-shadow:0 12px 35px #5b1c2518}
+header{background:linear-gradient(135deg,var(--deep),var(--red));color:white;text-align:center;border-radius:22px;padding:24px 16px;margin-bottom:16px}
+.flag{font-size:42px}h1{margin:8px 0;color:#fff2c8;font-size:clamp(25px,5vw,38px)}header p{margin:8px 0 0}
+h2{color:var(--deep);margin-top:0}.sub{color:#77565b}.progress{height:12px;background:#f1e5d9;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;background:#28966b;width:0;transition:.3s}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.pill{background:#f8edcf;padding:8px 13px;border-radius:99px;font-weight:bold}
+.riddle{background:#fff5e3;border:1px dashed #d7ad61;padding:18px;border-radius:18px;font-size:19px;line-height:1.8;margin:16px 0}
+.options{display:grid;gap:10px}.opt,button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 16px;font-weight:bold}
+.opt{text-align:right;background:white;border:2px solid #ead8c8;color:var(--ink)}.opt:hover{border-color:var(--red);background:#fff8f5}.opt:disabled{cursor:default;opacity:1}
+button.primary{background:var(--red);color:white;width:100%;margin-top:14px}button.secondary{background:#f4e7d7;color:var(--deep);width:100%;margin-top:10px}
+.message{padding:13px;border-radius:14px;margin-top:14px;font-weight:bold;line-height:1.7}.good{background:#e5f6ec;color:#17623f}.bad{background:#fff0ed;color:#a32c2c}
+.hide{display:none}.treasure{text-align:center;background:linear-gradient(145deg,#8b142b,#bd2639);color:white;border-radius:20px;padding:24px}.treasure h2{color:#ffe6a0}.chest{font-size:76px}.footer{text-align:center;font-size:13px;color:#806c67;margin:18px 0 4px;line-height:1.8}
+@media(max-width:520px){main{padding:10px}.panel{padding:16px}.riddle{font-size:17px}}
+</style></head>
+<body><main>
+<header><div class="flag">🇧🇭</div><h1>الكنز الوطني المفقود</h1><p>رحلة ألغاز ومغامرات في حب البحرين</p></header>
+<section class="panel" id="game">
+<div class="row"><span class="pill" id="stageLabel">المحطة 1 من 5</span><span class="pill" id="keys">🗝️ المفاتيح: 0 / 5</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<h2 id="title">بوابة العاصمة</h2>
+<p class="sub">اقرئي اللغز جيداً، ثم اختاري الإجابة الصحيحة لتحصلي على مفتاح المحطة.</p>
+<div class="riddle" id="riddle"></div>
+<div class="options" id="options"></div>
+<div id="message" aria-live="polite"></div>
+<button class="primary hide" id="next">انتقلي إلى المحطة التالية ←</button>
+</section>
+<section class="panel hide" id="finish">
+<div class="treasure"><div class="chest">🎁✨</div><h2>لقد عثرتِ على الكنز الوطني!</h2><p style="font-size:21px;font-weight:bold">🇧🇭 البحرين في قلوبنا 🇧🇭</p><p>الكنز الحقيقي ليس ذهباً ولا لؤلؤاً، بل وطن نحبه ونفخر بالانتماء إليه.</p><p style="font-size:23px">❤️ أنتِ سفيرة حب البحرين ❤️</p><p id="result"></p></div>
+<button class="primary" onclick="restart()">أعيدي المغامرة</button>
+</section>
+<div class="footer">مدرسة الدراز الابتدائية للبنات<br>تنفيذ مجلس الطلبة ومتابعة مكتب الإرشاد الاجتماعي<br>مديرة المدرسة أ/ هناء دهنيم</div>
+</main>
+<script>
+const qs=[
+{t:"بوابة العاصمة",q:"أنا مدينة جميلة، أُعدّ عاصمة مملكة البحرين، وتضم معالم وأسواقاً كثيرة. فمن أكون؟",o:["المحرق","المنامة","الرفاع"],a:1,tip:"أحسنتِ! المنامة هي عاصمة مملكة البحرين."},
+{t:"سر العلم",q:"أنا علم يرفرف عالياً، لوني الأحمر والأبيض، وبين اللونين خمسة مثلثات بيضاء. فمن أكون؟",o:["علم الكويت","علم البحرين","علم قطر"],a:1,tip:"رائع! علم البحرين رمز العزة والفخر."},
+{t:"الكنز الثمين",q:"أنا عملة وطنك البحرين، وأحمل اسماً يدل على القيمة والثمن. فمن أكون؟",o:["الريال","الدينار البحريني","الدرهم"],a:1,tip:"صحيح! الدينار البحريني هو عملة المملكة."},
+{t:"لغز البحر واللؤلؤ",q:"مهنة قديمة اشتهر بها أهل البحرين، وكانوا يبحرون بحثاً عن كنز البحر الثمين. ما هي؟",o:["الزراعة","الغوص بحثاً عن اللؤلؤ","صناعة الفخار"],a:1,tip:"ممتاز! الغوص على اللؤلؤ جزء أصيل من تراث البحرين."},
+{t:"الحصن التاريخي",q:"أنا معلم تاريخي بحريني عريق، أُدرجت ضمن قائمة التراث العالمي لليونسكو. فمن أكون؟",o:["قلعة البحرين","باب البحرين","مسجد الفاتح"],a:0,tip:"أبدعتِ! قلعة البحرين من أهم المواقع التاريخية في المملكة."}
+];
+let n=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
+function render(){
+locked=false;const q=qs[n];$("stageLabel").textContent=`المحطة ${n+1} من 5`;$("keys").textContent=`🗝️ المفاتيح: ${score} / 5`;$("bar").style.width=(n/5*100)+"%";$("title").textContent=q.t;$("riddle").textContent=q.q;$("message").className="";$("message").textContent="";$("next").classList.add("hide");$("options").innerHTML="";
+q.o.forEach((v,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=["أ) ","ب) ","ج) "][i]+v;b.onclick=()=>choose(i,b);$("options").appendChild(b)});
+}
+function choose(i,btn){
+if(locked)return;
+if(i===qs[n].a){locked=true;score++;$("keys").textContent=`🗝️ المفاتيح: ${score} / 5`;$("message").className="message good";$("message").textContent="🌟 "+qs[n].tip+" حصلتِ على مفتاح المحطة!";[...$("options").children].forEach(b=>b.disabled=true);$("next").classList.remove("hide");$("next").textContent=n===4?"اكتشفي الكنز 🎁":"انتقلي إلى المحطة التالية ←";$("bar").style.width=((n+1)/5*100)+"%";}
+else{$("message").className="message bad";$("message").textContent="ليست الإجابة الصحيحة، حاولي مرة أخرى يا مستكشفة الكنز! 💪";}
+}
+$("next").onclick=()=>{n++;if(n===5){$("game").classList.add("hide");$("finish").classList.remove("hide");$("result").textContent=`جمعتِ ${score} مفاتيح من أصل 5. تهانينا يا نجمة الدراز!`; }else render()};
+function restart(){n=0;score=0;$("finish").classList.add("hide");$("game").classList.remove("hide");render()}
+render();
+</script></body></html>
